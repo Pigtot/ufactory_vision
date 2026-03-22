@@ -105,6 +105,8 @@ def main():
 
     while grasp.is_alive():
         color_image, depth_image = camera.get_images(align=True)
+        
+        cv2.imwrite(f'photo_{int(time.time()*1000)}.jpg', color_image)
 
         if crop_y_inx < 0:
             imh, imw = depth_image.shape
